@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #0b1d3a; /* azul escuro */
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Estrelas */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: transparent;
+  box-shadow:
+    50px 100px #ffd700,
+    120px 200px #ffd700,
+    300px 400px #ffd700,
+    450px 250px #ffd700,
+    600px 350px #ffd700,
+    750px 150px #ffd700,
+    900px 500px #ffd700,
+    200px 300px #ffd700,
+    350px 100px #ffd700,
+    800px 400px #ffd700;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Footer com corações */
+#footer {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  color: white;
+  font-size: 1.5rem;
+  animation: floatHeart 4s linear forwards;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-200px) scale(1); opacity: 0; }
+}
+
+/* Sezioni */
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  gap: 20px;
+  z-index: 1;
+  position: relative;
+}
+
+/* Animação dos textos */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Títulos e parágrafos */
+h1, h2 {
+  font-family: 'Segoe UI', cursive;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  line-height: 1.6;
+}
+button#switchButton {
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+button#switchButton:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+button#switchButton:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+/* Fade-in para a nova div */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade-out para o botão */
+.fade-out {
+  opacity: 1;
+  animation: fadeOut 0.5s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+#page2 {
+  text-align: center;
+  padding: 50px;
+  color: white;
+  position: relative;
+  overflow: hidden; /* garante que os corações não escapem da tela */
+  min-height: 100vh;
+}
+
+/* Fade-in para textos */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Imagem fofa */
+.cute-image {
+  width: 250px;
+  margin: 30px auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Corações caindo */
+.heart {
+  position: absolute;
+  color: white; /* somente branco */
+  font-size: 1.5rem;
+  animation: fall 5s linear infinite;
+  opacity: 0.9;
+  top: -50px; /* começa acima da tela */
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity:0; }
+  10% { opacity:1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+.foto1{
+    position: absolute;
+    scale: 0.2;
+}
